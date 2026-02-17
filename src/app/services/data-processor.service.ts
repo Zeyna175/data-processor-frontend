@@ -6,14 +6,18 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class DataProcessorService {
-  private apiUrl = 'https://data-processor-api-aeuh.onrender.com/api';
+  private apiUrl = 'https://data-processor-app.onrender.com/api';
 
   constructor(private http: HttpClient) { }
 
-  uploadFile(file: File): Observable<any> {
+  analyzeFile(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post(`${this.apiUrl}/upload`, formData);
+    return this.http.post(`${this.apiUrl}/analyze`, formData);
+  }
+
+  processFile(filename: string, options: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/process`, { filename, options });
   }
 
   downloadFile(filename: string): Observable<Blob> {
